@@ -1,0 +1,1 @@
+document.addEventListener("DOMContentLoaded",()=>{console.info("HTML TO APK listo.");});
