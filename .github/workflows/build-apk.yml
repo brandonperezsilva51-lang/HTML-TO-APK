@@ -25,6 +25,15 @@ jobs:
           java-version: '17'
       - name: Install dependencies
         run: npm install
+      - name: Use uploaded HTML file as the app entry point
+        run: |
+          HTML_FILE="$(find www -maxdepth 1 -type f -iname '*.html' ! -name 'index.html' | sort | head -n 1)"
+          if [ -n "$HTML_FILE" ]; then
+            echo "Using $HTML_FILE as the Android app homepage"
+            cp "$HTML_FILE" www/index.html
+          else
+            echo "No extra HTML file found; keeping www/index.html"
+          fi
       - name: Create Android project
         run: npx cap add android
       - name: Sync web assets
